@@ -1,0 +1,81 @@
+import { Terminal, ArrowUp, Heart, ExternalLink, Send, MessageSquare, Mail } from 'lucide-react';
+import { PERSONAL_INFO } from '../data/portfolioData';
+
+export function Footer() {
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
+    <footer className="bg-slate-950 border-t border-slate-900 py-12 text-slate-400 text-xs">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-slate-900">
+          
+          {/* Brand */}
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-400 flex items-center justify-center text-slate-950 font-bold">
+              <Terminal className="w-5 h-5" />
+            </div>
+            <div>
+              <span className="text-white font-bold text-base block">
+                Богдан Лесько
+              </span>
+              <span className="text-slate-500 text-xs">
+                Creator IT Academy • Новояворівськ
+              </span>
+            </div>
+          </div>
+
+          {/* Socials & Quick Links */}
+          <div className="flex flex-wrap items-center justify-center gap-4 text-slate-300 font-medium">
+            <a
+              href={PERSONAL_INFO.rfaProjectUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 hover:text-emerald-400 transition-colors"
+            >
+              <span>RFA Web</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+
+            <span className="text-slate-800">•</span>
+
+            <a
+              href={`mailto:${PERSONAL_INFO.socials.email}`}
+              className="flex items-center gap-1.5 hover:text-emerald-400 transition-colors"
+            >
+              <Mail className="w-3.5 h-3.5" />
+              <span>{PERSONAL_INFO.socials.email}</span>
+            </a>
+
+            <span className="text-slate-800">•</span>
+
+            <span className="flex items-center gap-1 text-slate-400">
+              <MessageSquare className="w-3.5 h-3.5 text-indigo-400" />
+              <span>{PERSONAL_INFO.socials.discord}</span>
+            </span>
+          </div>
+
+          {/* Scroll to Top */}
+          <button
+            onClick={scrollToTop}
+            className="p-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 transition-colors flex items-center gap-2"
+          >
+            <span>Нагору</span>
+            <ArrowUp className="w-4 h-4 text-emerald-400" />
+          </button>
+        </div>
+
+        {/* Bottom copyright row */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-500">
+          <p>© {new Date().getFullYear()} Богдан Лесько. Всі права захищено.</p>
+          <p className="flex items-center gap-1">
+            Зроблено з любов'ю до коду та баскетболу 🏀
+          </p>
+        </div>
+
+      </div>
+    </footer>
+  );
+}
